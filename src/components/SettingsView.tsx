@@ -12,6 +12,9 @@ import {
   Trash2,
   Download,
   CheckCircle2,
+  Globe,
+  UploadCloud,
+  ExternalLink,
   User,
   LogIn,
   LogOut,
@@ -215,6 +218,62 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <span>
               <strong>PWA Manifest & Icons Ready:</strong> <code className="text-slate-400">manifest.json</code>, <code className="text-slate-400">icon-192.png</code>, <code className="text-slate-400">icon-512.png</code>, and Service Worker caching enabled.
             </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Netlify Web Deployment Card */}
+      <div className="bg-gradient-to-r from-slate-900 via-teal-950/30 to-slate-900 border border-teal-500/30 rounded-3xl p-6 shadow-xl space-y-5 relative overflow-hidden">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-teal-500 to-cyan-600 border border-teal-400/30 text-white flex items-center justify-center shrink-0 shadow-lg">
+              <Globe className="w-6 h-6" />
+            </div>
+            <div>
+              <h3 className="text-base font-extrabold text-slate-100 flex items-center gap-2">
+                Deploy Web App to Netlify
+                <span className="text-[10px] bg-teal-500/20 text-teal-300 px-2 py-0.5 rounded-full border border-teal-500/30 font-bold uppercase">
+                  Netlify Configured
+                </span>
+              </h3>
+              <p className="text-xs text-slate-300 mt-0.5">
+                Automatically pre-configured with <code className="text-teal-300">netlify.toml</code> and SPA rewrite rules in <code className="text-teal-300">_redirects</code>.
+              </p>
+            </div>
+          </div>
+
+          <a
+            href="https://app.netlify.com/start"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs shadow-lg shadow-teal-500/20 transition-all flex items-center gap-1.5 shrink-0"
+          >
+            <UploadCloud className="w-4 h-4" />
+            Deploy on Netlify <ExternalLink className="w-3 h-3" />
+          </a>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-3">
+          <div className="bg-slate-950/70 p-3.5 rounded-2xl border border-slate-800 space-y-1.5">
+            <div className="text-xs font-bold text-teal-400">1. GitHub Import (Auto CI/CD)</div>
+            <p className="text-[11px] text-slate-400 leading-relaxed">
+              Push your code to GitHub (via AI Studio Export), select the repo in Netlify, and hit <strong>Deploy</strong>. Netlify automatically detects <code className="text-teal-300 bg-slate-900 px-1 rounded">netlify.toml</code>!
+            </p>
+          </div>
+
+          <div className="bg-slate-950/70 p-3.5 rounded-2xl border border-slate-800 space-y-1.5">
+            <div className="text-xs font-bold text-sky-400">2. Build Configuration Settings</div>
+            <div className="text-[11px] text-slate-300 font-mono space-y-0.5 bg-slate-900 p-2 rounded-xl border border-slate-800">
+              <div>Build command: <span className="text-emerald-400">npm run build</span></div>
+              <div>Publish directory: <span className="text-sky-300">dist</span></div>
+            </div>
+          </div>
+
+          <div className="bg-slate-950/70 p-3.5 rounded-2xl border border-slate-800 space-y-1.5">
+            <div className="text-xs font-bold text-indigo-400">3. Drag & Drop Manual Upload</div>
+            <p className="text-[11px] text-slate-400 leading-relaxed">
+              Export the app ZIP from the top menu, run <code className="text-indigo-300 bg-slate-900 px-1 rounded">npm run build</code> locally, and drag the <code className="text-slate-200">dist/</code> folder into Netlify Drop!
+            </p>
           </div>
         </div>
       </div>
