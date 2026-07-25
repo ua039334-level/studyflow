@@ -130,44 +130,92 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         )}
       </div>
 
-      {/* Android Mobile PWA Card */}
-      <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-slate-700/80 rounded-3xl p-6 shadow-xl space-y-4 relative overflow-hidden">
-        <div className="flex items-start justify-between gap-4">
+      {/* Android Mobile APK & PWA Card */}
+      <div className="bg-gradient-to-r from-slate-900 via-indigo-950/40 to-slate-900 border border-indigo-500/30 rounded-3xl p-6 shadow-xl space-y-5 relative overflow-hidden">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-sky-500 to-indigo-600 border border-sky-400/30 text-white flex items-center justify-center shrink-0 shadow-lg">
               <Smartphone className="w-6 h-6" />
             </div>
             <div>
               <h3 className="text-base font-extrabold text-slate-100 flex items-center gap-2">
-                Android App Setup
+                Convert Web App into Android APK
                 <span className="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-500/30 font-bold uppercase">
-                  PWA Ready
+                  APK Ready
                 </span>
               </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Install StudyFlow onto your Android phone or tablet for full-screen standalone app access.
+              <p className="text-xs text-slate-300 mt-0.5">
+                Install StudyFlow natively on Android devices via WebAPK or build a standalone .apk file.
               </p>
             </div>
           </div>
 
-          {canInstallPwa && onInstallPwa && (
-            <button
-              onClick={onInstallPwa}
-              className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-lg shadow-emerald-500/20 transition-all shrink-0 flex items-center gap-1.5"
+          <div className="flex items-center gap-2 shrink-0">
+            {canInstallPwa && onInstallPwa && (
+              <button
+                onClick={onInstallPwa}
+                className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-lg shadow-emerald-500/20 transition-all flex items-center gap-1.5"
+              >
+                <Download className="w-4 h-4" />
+                Install WebAPK Now
+              </button>
+            )}
+
+            <a
+              href="https://www.pwabuilder.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs shadow-lg shadow-indigo-600/20 transition-all flex items-center gap-1.5"
             >
-              <Download className="w-4 h-4" />
-              Install on Android
-            </button>
-          )}
+              <Download className="w-4 h-4 text-sky-200" />
+              Generate .APK via PWABuilder
+            </a>
+          </div>
         </div>
 
-        <div className="bg-slate-950/60 rounded-2xl p-4 border border-slate-800 text-xs text-slate-300 space-y-2">
-          <p className="font-semibold text-slate-200">📱 How to install manually on Android Chrome:</p>
-          <ol className="list-decimal list-inside space-y-1 text-slate-400 pl-1">
-            <li>Tap the <span className="text-slate-200 font-bold">⋮ Three Dots menu</span> in Chrome on Android.</li>
-            <li>Select <span className="text-sky-300 font-bold font-mono">"Add to Home Screen"</span> or <span className="text-sky-300 font-bold font-mono">"Install App"</span>.</li>
-            <li>Open StudyFlow directly from your Android app drawer with full offline caching!</li>
-          </ol>
+        {/* 3 Conversion Options */}
+        <div className="grid md:grid-cols-3 gap-3 pt-2">
+          {/* Method 1 */}
+          <div className="bg-slate-950/70 p-3.5 rounded-2xl border border-slate-800 space-y-2">
+            <div className="flex items-center gap-2 text-sky-400 font-extrabold text-xs">
+              <span className="w-5 h-5 rounded-full bg-sky-500/20 text-sky-300 flex items-center justify-center text-[10px]">1</span>
+              Instant WebAPK (Recommended)
+            </div>
+            <p className="text-[11px] text-slate-400 leading-relaxed">
+              Click <strong className="text-slate-200">"Install WebAPK Now"</strong> or tap Chrome's menu &gt; <strong className="text-sky-300">"Add to Home Screen"</strong> on Android. Creates a full native Android app wrapper!
+            </p>
+          </div>
+
+          {/* Method 2 */}
+          <div className="bg-slate-950/70 p-3.5 rounded-2xl border border-slate-800 space-y-2">
+            <div className="flex items-center gap-2 text-indigo-400 font-extrabold text-xs">
+              <span className="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-[10px]">2</span>
+              PWABuilder 1-Click .APK
+            </div>
+            <p className="text-[11px] text-slate-400 leading-relaxed">
+              Open <strong className="text-indigo-300">pwabuilder.com</strong>, paste this app's URL (<code className="text-[10px] text-sky-200 bg-slate-900 px-1 rounded">ais-pre-...</code>), and download the signed <strong className="text-slate-200">.apk</strong> file instantly.
+            </p>
+          </div>
+
+          {/* Method 3 */}
+          <div className="bg-slate-950/70 p-3.5 rounded-2xl border border-slate-800 space-y-2">
+            <div className="flex items-center gap-2 text-emerald-400 font-extrabold text-xs">
+              <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-[10px]">3</span>
+              Capacitor Native Android
+            </div>
+            <p className="text-[11px] text-slate-400 leading-relaxed">
+              Configured with <code className="text-[10px] text-emerald-300 bg-slate-900 px-1 rounded">com.studyflow.app</code>. Run <code className="text-[10px] text-slate-200 font-mono bg-slate-900 px-1 rounded">npm run cap:build</code> to build in Android Studio.
+            </p>
+          </div>
+        </div>
+
+        <div className="bg-slate-950/60 rounded-2xl p-3.5 border border-slate-800/80 text-xs text-slate-300 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>
+              <strong>PWA Manifest & Icons Ready:</strong> <code className="text-slate-400">manifest.json</code>, <code className="text-slate-400">icon-192.png</code>, <code className="text-slate-400">icon-512.png</code>, and Service Worker caching enabled.
+            </span>
+          </div>
         </div>
       </div>
 
