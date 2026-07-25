@@ -1,0 +1,24 @@
+{
+  "name": "StudyFlow - Android Study Planner & AI Tutor",
+  "short_name": "StudyFlow",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "orientation": "portrait",
+  "description": "Android Study Planner, Pomodoro Timer, Alarm Manager, and AI Tutor.",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

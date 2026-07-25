@@ -1,0 +1,6 @@
+{
+  "name": "StudyFlow",
+  "description": "A modern, minimal study planner and productivity tool for students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
